@@ -1,0 +1,183 @@
+/* --- General Body & Background Styles --- */
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background: radial-gradient(1200px 600px at -10% -10%, #c7d2fe 0%, transparent 60%),
+              radial-gradient(1200px 600px at 110% 10%, #fecdd3 0%, transparent 60%),
+              linear-gradient(135deg, #eef2f3, #d9e2ec);
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  color: #333;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* soft colorful blobs */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  filter: blur(80px);
+  opacity: 0.25;
+  z-index: -1;
+}
+body::before {
+  top: -120px;
+  left: -120px;
+  background: radial-gradient(circle at 30% 30%, #60a5fa, transparent 60%);
+}
+body::after {
+  bottom: -160px;
+  right: -160px;
+  background: radial-gradient(circle at 70% 70%, #f472b6, transparent 60%);
+}
+
+/* --- Main Form Container --- */
+.patient-form {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(140%) blur(6px);
+  -webkit-backdrop-filter: saturate(140%) blur(6px);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.12), 0 1px 0 rgba(255,255,255,0.6) inset;
+  padding: 32px;
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
+  animation: fadeIn 0.7s ease-out;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Form Headers and Titles --- */
+.patient-form h2 {
+  text-align: center;
+  color: #0d47a1;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.patient-form p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+/* --- Form Sections/Fieldsets --- */
+.form-section {
+  border: 1px solid #e0e6ed;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 35px;
+  background-color: #fafbfc;
+  position: relative;
+}
+
+.form-section legend {
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #37474f;
+  padding: 0 12px;
+  position: absolute;
+  top: -14px;
+  left: 20px;
+  background-color: #fff;
+  border-radius: 6px;
+}
+
+/* --- Responsive Form Grid Layout --- */
+.form-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  gap: 20px 30px; /* vertical and horizontal spacing */
+}
+
+/* --- Labels and Inputs --- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.form-field input[type="text"],
+.form-field input[type="number"],
+.form-field input[type="email"],
+.form-field input[type="date"],
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+/* --- Buttons --- */
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.form-button {
+  padding: 14px 28px;
+  font-size: 1.05em;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.form-button.submit {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.form-button.submit:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.form-button.cancel {
+  background-color: #f1f3f5;
+  color: #495057;
+}
+
+.form-button.cancel:hover {
+  background-color: #e0e6ed;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
