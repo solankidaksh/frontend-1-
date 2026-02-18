@@ -36,7 +36,7 @@ const UserProfile = ({ onNavigate }) => {
                 if (!token) throw new Error("No access token found. Please login.");
 
                 // 1. Fetch User Details
-                const userRes = await fetch(`${API_BASE_URL}/api/users/me`, {
+                const userRes = await fetch(`${API_BASE_URL}/auth/me`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (!userRes.ok) throw new Error("Failed to fetch user details");
