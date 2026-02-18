@@ -30,7 +30,7 @@ export default function CoachPanel() {
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) return;
-    fetch(`${import.meta.env.VITE_API_BASE_URL}/auth/me`, {
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/api/users/me`, {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(r => r.ok ? r.json() : null)

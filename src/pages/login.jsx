@@ -14,7 +14,7 @@ function Login({ onLoginSuccess, onSwitchToSignup, onBack }) {
         setLoading(true);
 
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/auth/authenticate`, {
+            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/users/authenticate`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email, password }),
